@@ -2,22 +2,23 @@ package com.projectForTestMocks;
 
 import com.projectForTestMocks.service.CalculatorServiceImpl;
 import com.projectForTestMocks.service.Operations;
-import org.junit.Ignore;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.test.context.SpringBootTest;
+
+import java.util.Arrays;
+import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.Mockito.*;
 
-@SpringBootTest
 @ExtendWith(MockitoExtension.class)
 class MockitoApplicationTests {
 
+	//forma extensa
 	@Test
 	 public void sumTest() {
 		//crear el mock
@@ -53,10 +54,19 @@ class MockitoApplicationTests {
 		// Ejecutar método bajo prueba
 		int resultado = calculatorService.calculateSum(5, 7);
 
-		// Verificar resultado
+		// Verificar resultado con junit
 		assertEquals(42, resultado);
 
 		// Verificar que se llamó al método del mock
 		verify(mockOperations).sum(5, 7);
-}
+    }
+	@Test
+	public void testLamda(){
+		List<String> palabras = Arrays.asList("Hola", "mundo", "Java");
+
+		String frase = palabras.stream()
+				.reduce("yo ya estoy ", (a, b) -> a + " " + b).trim();
+
+		assertNotNull(palabras);
+	}
 }
